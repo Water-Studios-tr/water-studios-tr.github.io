@@ -1,0 +1,482 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORION — Açık Beta Test Portalı</title>
+  <meta name="description" content="ORION Yörünge Macerası açık beta sürümünü tarayıcında hemen dene, 5 dünyayı keşfet ve geri bildirimini paylaş." />
+  <link rel="icon" type="image/png" href="assets/orion-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Animated Starfield & Orbit Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="ORION Ana Sayfa">
+        <img src="assets/orion-logo.jpg" alt="ORION Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">ORION</span>
+          <span class="badge-beta">BETA v1.0</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#join-beta">Teste Katıl</a>
+        <a href="#worlds">5 Dünya</a>
+        <a href="#features">Özellikler</a>
+        <a href="#changelog">Sürüm Notları</a>
+        <a href="#feedback">Geri Bildirim</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../" class="btn btn-ghost btn-sm" title="Water Studios ana sayfası">← Water Studios</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-share-link" title="Test linkini kopyala">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Paylaş</span>
+        </button>
+        <a href="#join-beta" class="btn btn-primary btn-sm" id="nav-play-btn">Teste Katıl</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="live-pill">
+            <span class="pulse-dot"></span>
+            <span>Google Play Kapalı Testi Yayında &bull; v1.0.0</span>
+          </div>
+
+          <h1 class="hero-title">
+            Yörüngeye Atla.<br />
+            <span class="gradient-text">Evreni Kurtar.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            <strong>ORION</strong>, tek dokunuşla reflekslerini test eden hızlı bir yörünge arcade macerası.
+            Play Store'da herkese açık yayınlanmadan önce kapalı teste katıl, 5 eşsiz dünyayı özgürleştir
+            ve geri bildirimlerinle oyuna yön ver!
+          </p>
+
+          <div class="hero-cta">
+            <a href="#join-beta" class="btn btn-primary btn-lg" id="btn-go-join">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Android Testine Katıl</span>
+            </a>
+            <a href="#worlds" class="btn btn-secondary btn-lg">
+              <span>5 Dünyayı Keşfet</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-value">5</span>
+              <span class="meta-label">Benzersiz Dünya</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-item">
+              <span class="meta-value">22</span>
+              <span class="meta-label">Özel Kostüm</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-item">
+              <span class="meta-value">Android</span>
+              <span class="meta-label">Google Play Test</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Brand Emblem -->
+        <div class="hero-emblem" aria-hidden="true">
+          <div class="emblem-glow"></div>
+          <div class="emblem-ring emblem-ring-1"></div>
+          <div class="emblem-ring emblem-ring-2"></div>
+          <img src="assets/orion-logo.jpg" alt="ORION Logo" class="emblem-logo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Play Closed Testing 3-Step Join Section -->
+    <section class="section" id="join-beta">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">GOOGLE PLAY KAPALI TESTİ</span>
+          <h2>3 Adımda Android'de İndir ve Dene</h2>
+          <p>
+            Uygulama henüz Play Store'da herkese açık yayınlanmadı. İndirme sayfasının açılması için
+            aşağıdaki 3 adımı <strong>sırayla</strong> ve aynı Google hesabıyla yapman yeterli.
+          </p>
+        </div>
+
+        <div class="beta-notice">
+          <span class="notice-icon">⚡</span>
+          <p>
+            <strong>Önemli:</strong> Önce 1. adımdan Google Grubuna katılmazsan Google Play indirme linki
+            <em>"Uygulama bulunamadı"</em> uyarısı verebilir. Gruba katıldıktan sonra hemen açılır!
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <!-- Step 1 -->
+          <article class="step-card step-1">
+            <div class="step-top">
+              <span class="step-num">ADIM 01</span>
+              <span class="step-tag required">Zorunlu İlk Adım</span>
+            </div>
+            <h3>Test Grubuna Katıl</h3>
+            <p>
+              Google Play'de kullandığın Gmail hesabınla kapalı test grubuna üye ol:
+            </p>
+            <div class="group-email-box">
+              <code>uygulama-test-srm-grubu@googlegroups.com</code>
+              <button type="button" class="copy-mini-btn" id="btn-copy-group" title="Grup adresini kopyala">Kopyala</button>
+            </div>
+            <a
+              href="https://groups.google.com/g/uygulama-test-srm-grubu"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary btn-full step-btn"
+            >
+              <span>1. Google Grubuna Katıl</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="step-card step-2">
+            <div class="step-top">
+              <span class="step-num">ADIM 02</span>
+              <span class="step-tag">Web Onayı</span>
+            </div>
+            <h3>Test Kullanıcısı Ol</h3>
+            <p>
+              Gruba katıldıktan sonra web üzerinden test davetini kabul et ve
+              <strong>"Test kullanıcısı ol"</strong> butonuna dokun.
+            </p>
+            <a
+              href="https://play.google.com/apps/testing/com.waterstudios.orion"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-secondary btn-full step-btn"
+            >
+              <span>2. Web'den Testçi Ol</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="step-card step-3">
+            <div class="step-top">
+              <span class="step-num">ADIM 03</span>
+              <span class="step-tag play">Google Play</span>
+            </div>
+            <h3>Android'e İndir</h3>
+            <p>
+              Onaydan sonra Google Play'den ORION'i indirip oyna! Kapalı test sürecine destek için
+              uygulamayı telefonunda <strong>14 gün</strong> tutman çok yardımcı olur.
+            </p>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.waterstudios.orion"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-secondary btn-full step-btn"
+            >
+              <span>3. Google Play'den İndir</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Worlds Interactive Explorer -->
+    <section class="section" id="worlds">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">HİKAYE &amp; ATMOSFER</span>
+          <h2>Kurtarılmayı Bekleyen 5 Dünya</h2>
+          <p>Her dünya kendi hızına, renk paletine, bekçisine ve Kaos Halkası desenine sahip.</p>
+        </div>
+
+        <div class="world-tabs" role="tablist" aria-label="ORION Dünyaları">
+          <button type="button" class="world-tab active" data-world="meadow" role="tab" aria-selected="true">
+            <span class="tab-dot" style="--dot:#3BE888"></span>
+            <span>I. Zümrüt Çayır</span>
+          </button>
+          <button type="button" class="world-tab" data-world="twilight" role="tab" aria-selected="false">
+            <span class="tab-dot" style="--dot:#00B4D8"></span>
+            <span>II. Turkuaz Alacakaranlık</span>
+          </button>
+          <button type="button" class="world-tab" data-world="canopy" role="tab" aria-selected="false">
+            <span class="tab-dot" style="--dot:#22C55E"></span>
+            <span>III. Gölge Ormanı</span>
+          </button>
+          <button type="button" class="world-tab" data-world="inferno" role="tab" aria-selected="false">
+            <span class="tab-dot" style="--dot:#FF5A5F"></span>
+            <span>IV. Kızıl Cehennem</span>
+          </button>
+          <button type="button" class="world-tab" data-world="astral" role="tab" aria-selected="false">
+            <span class="tab-dot" style="--dot:#A855F7"></span>
+            <span>V. Astral Boşluk</span>
+          </button>
+        </div>
+
+        <div class="world-showcase" id="world-showcase">
+          <div class="world-visual" id="world-visual">
+            <div class="world-orbit-art">
+              <div class="w-ring w-ring-outer"></div>
+              <div class="w-ring w-ring-inner"></div>
+              <div class="w-core">
+                <span class="w-eye"></span>
+                <span class="w-eye"></span>
+              </div>
+              <div class="w-star" aria-hidden="true">★</div>
+            </div>
+            <div class="world-speed-badge" id="world-speed">Hız: 1.0x</div>
+          </div>
+
+          <div class="world-info">
+            <div class="world-meta-row">
+              <span class="world-chapter" id="world-chapter">Dünya I</span>
+              <span class="world-guardian" id="world-guardian">Bekçi: Hopper</span>
+            </div>
+            <h3 id="world-title">Zümrüt Çayır</h3>
+            <p class="world-threat" id="world-threat">Çayır Çekirdeği Sönüyor</p>
+            <p class="world-desc" id="world-desc">
+              Kaos Halkaları Zümrüt Çayır'ın çekirdeğine dolandı. Çayır bekçisi Hopper halkaların içinde mahsur kaldı.
+            </p>
+
+            <div class="world-goal-box">
+              <span class="goal-label">GÖREV</span>
+              <span id="world-goal">Halkaların boşluklarından geç, çekirdeğe ulaş ve onu yeniden ateşle.</span>
+            </div>
+
+            <div class="world-unlock">
+              <span class="unlock-label">Kilit Açma:</span>
+              <span id="world-unlock">Başlangıçta açık</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features & Beta Testing Checklist -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">BETA TEST REHBERİ</span>
+          <h2>Neleri Denemeni İstiyoruz?</h2>
+          <p>Oyunu geliştirirken en çok dikkat ettiğimiz mekanikler ve test odak noktaları.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="card-icon icon-cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Tek Dokunuşlu Yörünge Akışı</h3>
+            <p>Doğru anı bekle, dokun veya tıkla ve bir sonraki yörüngeye fırla. Kombo serisi yakaladıkça ateş efekti ve skor çarpanı artar.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon icon-gold">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3>22 Farklı Kostüm &amp; Efekt</h3>
+            <p>Orbie ile başla; dünyaları kurtararak bekçi kostümlerini kazan veya topladığın coinlerle Neon Kitsune, Cosmic Panda gibi kostümleri aç.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon icon-emerald">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Zorluk &amp; Hız Dengesi</h3>
+            <p>İlk dünyadan Astral Boşluk'a kadar artan yörünge hızı adil mi? Hangi aşamada çok kolay ya da çok zor geldiğini bize bildir.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon icon-purple">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Mobil &amp; Masaüstü Performans</h3>
+            <p>Farklı ekran boyutlarında arayüz yerleşimi, dokunmatik tepki süresi, ses efektleri ve FPS akıcılığı konusunda gözlemlerin çok değerli.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Changelog / Build Info -->
+    <section class="section" id="changelog">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">SÜRÜM NOTLARI</span>
+          <h2>Test Süreci &amp; Yol Haritası</h2>
+        </div>
+
+        <div class="changelog-grid">
+          <div class="changelog-card current">
+            <div class="cl-header">
+              <span class="cl-version">v1.0.0-beta</span>
+              <span class="cl-status">Aktif Test Sürümü</span>
+            </div>
+            <h3>İlk Açık Beta Yayını</h3>
+            <ul class="cl-list">
+              <li>5 tam oynanabilir dünya ve kurtarma hikayesi eklendi</li>
+              <li>22 kostüm, özel parçacık efektleri ve kombo alevi aktif</li>
+              <li>Web tarayıcı + Android (Capacitor) uyumlu tek dokunuşlu kontrol</li>
+              <li>Otomatik yerel kayıt sistemi (skor, açılan dünyalar ve kostümler)</li>
+            </ul>
+          </div>
+
+          <div class="changelog-card upcoming">
+            <div class="cl-header">
+              <span class="cl-version">v1.1.0</span>
+              <span class="cl-status muted">Sıradaki Güncelleme</span>
+            </div>
+            <h3>Geri Bildirimlerle Şekilleniyor</h3>
+            <ul class="cl-list">
+              <li>Beta testçilerden gelen zorluk ve hız dengesi düzenlemeleri</li>
+              <li>Global liderlik tablosu ve günlük meydan okumalar</li>
+              <li>Google Play Store resmi sürüm hazırlığı ve başarımlar</li>
+              <li>Yeni özel kostümler ve ses paketi iyileştirmeleri</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback & Bug Report -->
+    <section class="section" id="feedback">
+      <div class="container">
+        <div class="feedback-wrapper">
+          <div class="feedback-intro">
+            <span class="eyebrow">TESTÇİ GERİ BİLDİRİMİ</span>
+            <h2>Fikrini &amp; Bulduğun Hataları Paylaş</h2>
+            <p>
+              ORION'i daha eğlenceli hale getirmek için her yorum önemli. Bir hata fark ettiysen,
+              bir mekanik fikrin varsa ya da sadece skorunu paylaşmak istiyorsan aşağıdan gönder.
+            </p>
+
+            <div class="tester-tips">
+              <div class="tip-item">
+                <span class="tip-num">01</span>
+                <span>Hata bildirirken hangi cihazı ve tarayıcıyı kullandığını seç.</span>
+              </div>
+              <div class="tip-item">
+                <span class="tip-num">02</span>
+                <span>Hangi dünyada veya ekranda yaşandığını kısaca yaz.</span>
+              </div>
+              <div class="tip-item">
+                <span class="tip-num">03</span>
+                <span>Gönderdiğin rapor hem kaydedilir hem tek tıkla kopyalanabilir.</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="feedback-form" id="feedback-form" novalidate>
+            <div class="form-group">
+              <label>Bildirim Türü</label>
+              <div class="chip-group" id="category-chips">
+                <button type="button" class="chip active" data-value="Hata Bildirimi">🐞 Hata</button>
+                <button type="button" class="chip" data-value="Öneri">💡 Öneri</button>
+                <button type="button" class="chip" data-value="Zorluk Dengesi">⚖️ Denge</button>
+                <button type="button" class="chip" data-value="Genel Yorum">❤️ Beğendim</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tester-name">Takma Adın (İsteğe bağlı)</label>
+                <input type="text" id="tester-name" placeholder="Örn: OrbieMaster" maxlength="40" />
+              </div>
+
+              <div class="form-group">
+                <label for="tester-device">Cihaz / Platform</label>
+                <select id="tester-device">
+                  <option value="Android (Google Play Test)">Android (Google Play Test)</option>
+                  <option value="Masaüstü Tarayıcı">Masaüstü Tarayıcı</option>
+                  <option value="Android (Web)">Android (Web)</option>
+                  <option value="iOS (Safari)">iOS (Safari)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Oyun Deneyimin Nasıl?</label>
+              <div class="star-rating" id="star-rating" role="radiogroup" aria-label="Puanlama">
+                <button type="button" class="star-btn active" data-rate="1" aria-label="1 Yıldız">★</button>
+                <button type="button" class="star-btn active" data-rate="2" aria-label="2 Yıldız">★</button>
+                <button type="button" class="star-btn active" data-rate="3" aria-label="3 Yıldız">★</button>
+                <button type="button" class="star-btn active" data-rate="4" aria-label="4 Yıldız">★</button>
+                <button type="button" class="star-btn active" data-rate="5" aria-label="5 Yıldız">★</button>
+                <span class="rating-text" id="rating-text">5 / 5 — Harika!</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="tester-message">Yorumun veya Hata Detayı *</label>
+              <textarea id="tester-message" rows="4" placeholder="Nasıl hissettirdi? Bir bug veya önerin var mı?" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <span>Geri Bildirimi Gönder</span>
+            </button>
+
+            <div class="form-success" id="form-success" hidden>
+              <div class="success-head">
+                <span class="success-icon">✓</span>
+                <div>
+                  <strong>Teşekkürler! Raporun kaydedildi.</strong>
+                  <p>Geliştiriciye doğrudan iletmek istersen tek tıkla kopyalayabilirsin.</p>
+                </div>
+              </div>
+              <div class="success-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-report">Raporu Kopyala</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-new-report">Yeni Bildirim</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Session Submitted Notes -->
+        <div class="recent-notes" id="recent-notes" hidden>
+          <h3>Bu Cihazdan Gönderilen Son Notlar</h3>
+          <div class="notes-list" id="notes-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/orion-logo.jpg" alt="ORION" class="footer-logo" />
+        <div>
+          <strong>ORION — Yörünge Macerası</strong>
+          <p>Water Studios &bull; Açık Beta Test Portalı</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#join-beta">Teste Katıl</a>
+        <a href="#worlds">Dünyalar</a>
+        <a href="#feedback">Hata Bildir</a>
+        <a href="../">Water Studios</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
